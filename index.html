@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Laza Pass — الاشتراك</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+
+font-family:
+Arial,
+Tahoma,
+sans-serif;
+
+background:
+
+radial-gradient(
+circle at top,
+#6d28d955,
+transparent 35%
+),
+
+#070711;
+
+color:white;
+
+min-height:100vh;
+
+}
+
+.container{
+
+width:
+min(
+520px,
+calc(100% - 28px)
+);
+
+margin:
+25px auto;
+
+}
+
+.logo{
+
+text-align:center;
+
+font-size:28px;
+
+font-weight:900;
+
+margin-bottom:22px;
+
+}
+
+.logo span{
+
+color:#9b6cff;
+
+}
+
+.card{
+
+background:#11111dcc;
+
+border:
+1px solid #ffffff12;
+
+border-radius:28px;
+
+padding:22px;
+
+box-shadow:
+0 25px 70px #0009;
+
+}
+
+.header{
+
+text-align:center;
+
+margin-bottom:22px;
+
+}
+
+.badge{
+
+display:inline-block;
+
+background:#8b5cf61c;
+
+border:
+1px solid #8b5cf655;
+
+color:#c4b5fd;
+
+padding:
+7px 14px;
+
+border-radius:30px;
+
+font-size:12px;
+
+margin-bottom:12px;
+
+}
+
+.header h1{
+
+font-size:29px;
+
+margin-bottom:5px;
+
+}
+
+.price{
+
+color:#b99cff;
+
+font-size:28px;
+
+font-weight:900;
+
+}
+
+.price small{
+
+color:#888899;
+
+font-size:12px;
+
+}
+
+.features{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:10px;
+
+margin-bottom:23px;
+
+}
+
+.feature{
+
+padding:13px;
+
+background:#ffffff06;
+
+border:
+1px solid #ffffff0d;
+
+border-radius:15px;
+
+font-size:12px;
+
+}
+
+.field{
+
+margin-bottom:15px;
+
+}
+
+label{
+
+display:block;
+
+margin-bottom:7px;
+
+color:#d7dbe5;
+
+font-size:13px;
+
+font-weight:bold;
+
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+border-radius:14px;
+
+border:
+1px solid #ffffff12;
+
+background:#ffffff07;
+
+color:white;
+
+outline:none;
+
+font:inherit;
+
+}
+
+input:focus{
+
+border-color:#8b5cf6;
+
+box-shadow:
+0 0 0 4px #8b5cf61c;
+
+}
+
+input::placeholder{
+
+color:#687080;
+
+}
+
+.payment{
+
+padding:15px;
+
+border-radius:17px;
+
+background:#f973160b;
+
+border:
+1px solid #f9731635;
+
+margin-bottom:15px;
+
+}
+
+.payment-title{
+
+color:#fb923c;
+
+font-weight:bold;
+
+margin-bottom:8px;
+
+}
+
+.note{
+
+color:#cbd5e1;
+
+font-size:12px;
+
+line-height:1.8;
+
+}
+
+.note strong{
+
+color:#fbbf24;
+
+}
+
+button{
+
+width:100%;
+
+border:0;
+
+border-radius:16px;
+
+padding:15px;
+
+font:inherit;
+
+font-weight:900;
+
+color:white;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+110deg,
+#7c3aed,
+#a78bfa
+);
+
+box-shadow:
+0 12px 30px #7c3aed44;
+
+}
+
+button:disabled{
+
+opacity:.6;
+
+cursor:not-allowed;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.review-title{
+
+text-align:center;
+
+font-size:24px;
+
+margin-bottom:18px;
+
+}
+
+.review-row{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:15px;
+
+padding:13px;
+
+margin-bottom:8px;
+
+background:#ffffff06;
+
+border:
+1px solid #ffffff0d;
+
+border-radius:14px;
+
+}
+
+.review-row b{
+
+color:#9299a8;
+
+font-size:11px;
+
+}
+
+.review-row span{
+
+font-size:13px;
+
+font-weight:bold;
+
+text-align:left;
+
+word-break:break-word;
+
+}
+
+.review-note{
+
+margin:15px 0;
+
+padding:13px;
+
+background:#06b6d40b;
+
+border:
+1px solid #06b6d422;
+
+border-radius:14px;
+
+color:#bae6fd;
+
+font-size:12px;
+
+line-height:1.7;
+
+}
+
+.actions{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.back{
+
+background:#ffffff0b;
+
+border:
+1px solid #ffffff12;
+
+box-shadow:none;
+
+}
+
+.status{
+
+margin-top:13px;
+
+padding:12px;
+
+border-radius:13px;
+
+text-align:center;
+
+font-size:12px;
+
+}
+
+.error{
+
+background:#ef444415;
+
+color:#fca5a5;
+
+}
+
+.success{
+
+text-align:center;
+
+padding:25px 5px;
+
+}
+
+.success-icon{
+
+font-size:50px;
+
+margin-bottom:10px;
+
+}
+
+.success h2{
+
+margin-bottom:10px;
+
+}
+
+.order{
+
+direction:ltr;
+
+margin-top:17px;
+
+padding:13px;
+
+border-radius:14px;
+
+background:#ffffff08;
+
+font-weight:bold;
+
+}
+
+@media(max-width:430px){
+
+.features{
+
+grid-template-columns:1fr;
+
+}
+
+.card{
+
+padding:17px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+
+<div class="logo">
+
+LAZA<span>STORE</span>
+
+</div>
+
+
+<div class="card">
+
+
+<!-- ======================
+     FORM
+====================== -->
+
+<div id="formPage">
+
+
+<div class="header">
+
+<div class="badge">
+
+⭐ عضوية Laza
+
+</div>
+
+<h1>
+
+Laza Pass
+
+</h1>
+
+<div class="price">
+
+29 DH
+
+<small>
+/ الشهر
+</small>
+
+</div>
+
+</div>
+
+
+<div class="features">
+
+<div class="feature">
+💸 خصومات خاصة
+</div>
+
+<div class="feature">
+🎁 عروض حصرية
+</div>
+
+<div class="feature">
+⚡ أولوية الطلبات
+</div>
+
+<div class="feature">
+🎟️ كوبون شهري
+</div>
+
+</div>
+
+
+<form id="passForm">
+
+
+<div class="field">
+
+<label>
+👤 اسم المستخدم
+</label>
+
+<input
+
+name="username"
+
+required
+
+placeholder=
+"اسم المستخدم ديالك"
+
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+📱 رقم الهاتف
+</label>
+
+<input
+
+name="phone"
+
+type="tel"
+
+required
+
+placeholder=
+"06XXXXXXXX"
+
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+📧 البريد الإلكتروني
+</label>
+
+<input
+
+name="email"
+
+type="email"
+
+required
+
+placeholder=
+"example@email.com"
+
+>
+
+</div>
+
+
+<div class="payment">
+
+<div class="payment-title">
+
+🟠 الدفع عبر Orange — تعبئة
+
+</div>
+
+
+<div class="note">
+
+المرجو إرسال تعبئة بقيمة
+
+<strong>
+25 DH + 5 DH
+</strong>
+
+<br>
+
+💰 المجموع:
+<strong>
+30 DH
+</strong>
+
+<br>
+
+ثمن Laza Pass هو
+<strong>
+29 DH
+</strong>
+
+والـ
+<strong>
+1 DH
+</strong>
+
+المتبقية سيتم إرسالها لك
+على شكل
+<strong>
+كوبون خصم
+</strong>
+
+داخل Laza Store.
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label>
+🔢 كود التعبئة
+</label>
+
+<input
+
+name="payment_reference"
+
+required
+
+placeholder=
+"أدخل كود التعبئة هنا"
+
+>
+
+</div>
+
+
+<button type="submit">
+
+متابعة ومراجعة الطلب ←
+
+</button>
+
+
+</form>
+
+</div>
+
+
+<!-- ======================
+     REVIEW
+====================== -->
+
+<div
+id="reviewPage"
+class="hidden"
+>
+
+
+<h2 class="review-title">
+
+🔎 تأكيد الاشتراك
+
+</h2>
+
+
+<div id="reviewBox"></div>
+
+
+<div class="review-note">
+
+راجع المعلومات ديالك مزيان قبل التأكيد.
+
+منين تضغط على
+«تأكيد الاشتراك»
+
+غادي يتسيفط الطلب للإدارة،
+وغادي يتوصل البريد الإلكتروني ديالك
+برسالة تأكيد.
+
+</div>
+
+
+<div class="actions">
+
+
+<button
+
+type="button"
+
+class="back"
+
+id="backBtn"
+
+>
+
+← تعديل
+
+</button>
+
+
+<button
+
+type="button"
+
+id="confirmBtn"
+
+>
+
+تأكيد الاشتراك ✓
+
+</button>
+
+
+</div>
+
+
+<div id="status"></div>
+
+
+</div>
+
+
+<!-- ======================
+     SUCCESS
+====================== -->
+
+<div
+id="successPage"
+class="hidden success"
+>
+
+
+<div class="success-icon">
+
+✅
+
+</div>
+
+
+<h2>
+
+تم إرسال طلب الاشتراك
+
+</h2>
+
+
+<p class="note">
+
+توصلنا بطلبك بنجاح.
+
+سيتم التحقق من الدفع
+وتفعيل Laza Pass.
+
+</p>
+
+
+<div
+class="order"
+id="orderId"
+></div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* ======================
+   EMAILJS
+====================== */
+
+
+emailjs.init({
+
+publicKey:
+"1hChGhUqbNRVUiZl2"
+
+});
+
+
+const SERVICE_ID =
+"service_et8kn8t";
+
+
+const ADMIN_TEMPLATE =
+"template_wm1tmgh";
+
+
+const CUSTOMER_TEMPLATE =
+"template_f0r2rtu";
+
+
+/* ======================
+   ELEMENTS
+====================== */
+
+
+const form =
+document.getElementById(
+"passForm"
+);
+
+
+const formPage =
+document.getElementById(
+"formPage"
+);
+
+
+const reviewPage =
+document.getElementById(
+"reviewPage"
+);
+
+
+const successPage =
+document.getElementById(
+"successPage"
+);
+
+
+const reviewBox =
+document.getElementById(
+"reviewBox"
+);
+
+
+const status =
+document.getElementById(
+"status"
+);
+
+
+let orderData;
+
+
+/* ======================
+   ESCAPE HTML
+====================== */
+
+
+function escapeHTML(text){
+
+return String(text).replace(
+
+/[&<>"']/g,
+
+function(char){
+
+return {
+
+"&":"&amp;",
+
+"<":"&lt;",
+
+">":"&gt;",
+
+'"':"&quot;",
+
+"'":"&#039;"
+
+}[char];
+
+});
+
+}
+
+
+/* ======================
+   FORM
+====================== */
+
+
+form.addEventListener(
+
+"submit",
+
+function(event){
+
+event.preventDefault();
+
+
+orderData={
+
+order_id:
+"PASS-"+Date.now(),
+
+username:
+form.elements.username
+.value.trim(),
+
+phone:
+form.elements.phone
+.value.trim(),
+
+email:
+form.elements.email
+.value.trim(),
+
+payment_method:
+"Orange — تعبئة",
+
+payment_reference:
+form.elements
+.payment_reference
+.value.trim(),
+
+amount:
+"29 DH",
+
+date:
+new Date()
+.toLocaleString("ar-MA")
+
+};
+
+
+const rows=[
+
+[
+"رقم الطلب",
+orderData.order_id
+],
+
+[
+"اسم المستخدم",
+orderData.username
+],
+
+[
+"رقم الهاتف",
+orderData.phone
+],
+
+[
+"البريد الإلكتروني",
+orderData.email
+],
+
+[
+"الاشتراك",
+"Laza Pass — 29 DH / الشهر"
+],
+
+[
+"طريقة الدفع",
+orderData.payment_method
+],
+
+[
+"كود التعبئة",
+orderData.payment_reference
+]
+
+];
+
+
+reviewBox.innerHTML=
+
+rows.map(function(row){
+
+return `
+
+<div class="review-row">
+
+<b>
+${escapeHTML(row[0])}
+</b>
+
+<span>
+${escapeHTML(row[1])}
+</span>
+
+</div>
+
+`;
+
+}).join("");
+
+
+formPage
+.classList
+.add("hidden");
+
+
+reviewPage
+.classList
+.remove("hidden");
+
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+});
+
+
+/* ======================
+   BACK
+====================== */
+
+
+document
+.getElementById("backBtn")
+.addEventListener(
+
+"click",
+
+function(){
+
+reviewPage
+.classList
+.add("hidden");
+
+
+formPage
+.classList
+.remove("hidden");
+
+
+status.className="";
+
+status.textContent="";
+
+});
+
+
+/* ======================
+   SEND EMAILS
+====================== */
+
+
+document
+.getElementById("confirmBtn")
+.addEventListener(
+
+"click",
+
+async function(){
+
+const button=
+document.getElementById(
+"confirmBtn"
+);
+
+
+button.disabled=true;
+
+button.textContent=
+"جارٍ الإرسال…";
+
+
+try{
+
+
+/* للإدارة */
+
+await emailjs.send(
+
+SERVICE_ID,
+
+ADMIN_TEMPLATE,
+
+orderData
+
+);
+
+
+/* للزبون */
+
+await emailjs.send(
+
+SERVICE_ID,
+
+CUSTOMER_TEMPLATE,
+
+orderData
+
+);
+
+
+/* نجاح */
+
+reviewPage
+.classList
+.add("hidden");
+
+
+successPage
+.classList
+.remove("hidden");
+
+
+document.getElementById(
+"orderId"
+).textContent=
+orderData.order_id;
+
+
+}catch(error){
+
+console.error(error);
+
+
+status.textContent=
+"❌ وقع مشكل أثناء إرسال الطلب. حاول مرة أخرى.";
+
+
+status.className=
+"status error";
+
+
+button.disabled=false;
+
+
+button.textContent=
+"تأكيد الاشتراك ✓";
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
